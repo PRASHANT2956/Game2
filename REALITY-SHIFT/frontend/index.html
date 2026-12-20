@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1c" />
+  <title>REALITY SHIFT — Two realities. One mission.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-blue"></div><div class="ambient ambient-orange"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">R</span> REALITY<span class="brand-accent">SHIFT</span></a>
+      <div class="online"><span class="pulse"></span> MULTIPLAYER ONLINE</div>
+    </header>
+
+    <section id="homeScreen" class="home-screen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CO-OP PUZZLE EXPERIENCE</div>
+        <h1>TWO REALITIES.<br><span>ONE MISSION.</span></h1>
+        <p>See what your teammate cannot. Share what you know. Shift reality to escape the fractured dimension.</p>
+        <div class="hero-tags"><span>2 PLAYERS</span><span>REAL-TIME CO-OP</span><span>PUZZLE / STRATEGY</span></div>
+      </div>
+      <div class="portal-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="portal portal-blue"><i></i></div><div class="portal portal-orange"><i></i></div>
+        <div class="portal-core">SHIFT</div>
+        <span class="float-label label-blue">REALITY A</span><span class="float-label label-orange">REALITY B</span>
+      </div>
+      <section class="join-panel">
+        <div class="panel-heading"><div><span class="eyebrow">ENTER THE DIMENSION</span><h2>Start your mission</h2></div><span class="panel-icon">⌁</span></div>
+        <label for="nickname">CALLSIGN</label>
+        <input id="nickname" maxlength="16" placeholder="Enter your nickname" autocomplete="nickname" />
+        <div class="action-row">
+          <button id="createBtn" class="btn btn-primary">CREATE ROOM <span>↗</span></button>
+          <div class="join-control"><input id="roomCode" maxlength="5" placeholder="ROOM CODE" /><button id="joinBtn" class="btn btn-secondary">JOIN</button></div>
+        </div>
+        <p id="homeError" class="error-message" role="alert"></p>
+        <div class="how-to"><span>01</span> Create a room and share its code <span class="how-line"></span><span>02</span> Teammate joins <span class="how-line"></span><span>03</span> Escape together</div>
+      </section>
+    </section>
+
+    <section id="lobbyScreen" class="lobby-screen hidden">
+      <div class="section-top"><div><span class="eyebrow">MISSION PREPARATION</span><h1>TEAM ASSEMBLY</h1></div><button id="leaveLobbyBtn" class="text-button">← LEAVE ROOM</button></div>
+      <div class="room-code-card"><span>YOUR ROOM CODE</span><strong id="displayRoomCode">-----</strong><button id="copyCodeBtn" class="copy-btn">COPY CODE</button></div>
+      <div id="playerSlots" class="player-slots"></div>
+      <div class="lobby-tip"><span class="tip-icon">✦</span><div><strong>MISSION BRIEFING</strong><p>Each player sees a different reality. Talk to your teammate and combine your clues to reach the exit.</p></div></div>
+      <p id="lobbyStatus" class="status-message">Waiting for another player to join...</p>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="game-header"><div><span class="eyebrow">MISSION 01 / THE BROKEN BRIDGE</span><h2>FRACTURED DIMENSION</h2></div><div class="game-tools"><span id="roleBadge" class="role-badge">BLUE REALITY</span><button id="restartBtn" class="icon-button" title="Restart level">↻</button><button id="leaveGameBtn" class="text-button">EXIT</button></div></div>
+      <div class="game-layout">
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="900" height="540" aria-label="REALITY SHIFT game area"></canvas>
+          <div class="canvas-hint desktop-hint">MOVE <b>W A S D</b> / <b>ARROW KEYS</b></div>
+          <div class="touch-controls" aria-label="Touch movement controls">
+            <div class="touch-controls-label">TOUCH TO MOVE</div>
+            <div class="touch-dpad">
+              <button class="touch-btn touch-up" type="button" data-key="w" aria-label="Move up">▲</button>
+              <button class="touch-btn touch-left" type="button" data-key="a" aria-label="Move left">◀</button>
+              <button class="touch-btn touch-down" type="button" data-key="s" aria-label="Move down">▼</button>
+              <button class="touch-btn touch-right" type="button" data-key="d" aria-label="Move right">▶</button>
+            </div>
+          </div>
+        </div>
+        <aside class="mission-side">
+          <div class="side-card"><span class="eyebrow">YOUR REALITY</span><div id="realityTitle" class="reality-title blue-text">BLUE / A</div><p id="realityDescription">You can see the bridge, but the activation switch is hidden from you.</p></div>
+          <div class="side-card team-card"><span class="eyebrow">YOUR TEAM</span><div id="teamList"></div></div>
+          <div class="side-card objective-card"><span class="eyebrow">OBJECTIVE</span><ol><li>Find your teammate.</li><li>Combine your information.</li><li>Open the bridge and reach the exit.</li></ol></div>
+          <div class="connection"><span class="pulse"></span> LIVE CONNECTION <span id="connectionText">CONNECTED</span></div>
+        </aside>
+      </div>
+      <div id="gameMessage" class="game-message">Your teammate sees something you don't. Communicate!</div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="winModal" class="modal hidden"><div class="modal-card"><div class="win-symbol">✦</div><span class="eyebrow">DIMENSION RESTORED</span><h2>MISSION COMPLETE</h2><p>You combined both realities and escaped together.</p><button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN ↻</button></div></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
